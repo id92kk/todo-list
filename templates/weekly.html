@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "_macros.html" as macros with context %}
+
+{% block content %}
+<h4 class="mb-1">주간 업무 리스트</h4>
+<p class="text-muted mb-4">이번 주 ({{ start }} ~ {{ end }}) 동안 완료한 업무입니다.</p>
+
+{% if tasks %}
+    <p>이번 주 완료한 업무: <strong>{{ tasks|length }}건</strong></p>
+    {% for task in tasks %}
+        {{ macros.render_task(task, show_complete=false, show_notify=false, show_delete=true) }}
+    {% endfor %}
+{% else %}
+    <p class="text-muted">이번 주에 완료한 업무가 아직 없습니다.</p>
+{% endif %}
+{% endblock %}

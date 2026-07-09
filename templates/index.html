@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% import "_macros.html" as macros with context %}
+
+{% block content %}
+
+{% if overdue_count > 0 %}
+<div class="alert alert-danger">
+    ⚠ 마감일이 지난 <strong>높음 우선순위</strong> 업무가 <strong>{{ overdue_count }}건</strong> 있습니다. 먼저 확인해주세요!
+</div>
+{% endif %}
+
+<div class="row">
+    <div class="col-md-4 text-center">
+        <div class="donut-chart" style="--percent: {{ completion_rate }};">
+            <div class="donut-chart-inner">
+                <div class="percent">{{ completion_rate }}%</div>
+                <div class="label">전체 완료율</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <h5 class="section-title mt-0">☀ 매일 아침 체크리스트</h5>
+        {% if daily_pending %}
+            {% for task in daily_pending %}
+                {{ macros.render_task(task, show_delete=false) }}
+            {% endfor %}
+        {% else %}
+            <p class="text-muted">오늘 아직 할 아침 체크리스트가 없습니다. (업무 추가에서 '매일 반복' 체크)</p>
+        {% endif %}
+
+        {% if daily_done %}
+        <details class="mt-2">
+            <summary class="text-muted small">오늘 완료한 체크리스트 ({{ daily_done|length }}건)</summary>
+            <div class="mt-2">
+            {% for task in daily_done %}
+                {{ macros.render_task(task, show_complete=false, show_notify=false, show_delete=false) }}
+            {% endfor %}
+            </div>
+        </details>
+        {% endif %}
+    </div>
+</div>
+
+<h5 class="section-title">📋 오늘의 업무 (우선순위 순)</h5>
+{% if active_tasks %}
+    {% for task in active_tasks %}
+        {{ macros.render_task(task) }}
+    {% endfor %}
+{% else %}
+    <p class="text-muted">진행 중인 업무가 없습니다. 상단 메뉴의 '업무 추가'에서 새 업무를 등록해보세요.</p>
+{% endif %}
+
+{% endblock %}

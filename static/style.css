@@ -1,0 +1,79 @@
+/* style.css
+   TODO LIST 앱 전체에서 쓰는 공통 스타일.
+   Bootstrap으로 기본 틀을 잡고, 여기서는 우리 앱만의 디테일(원형 그래프, 카드 등)을 추가한다. */
+
+body {
+    background-color: #f5f6f8;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* ---- 원형 완료율 그래프 ----
+   외부 차트 라이브러리 없이, CSS의 conic-gradient만으로 도넛 그래프를 그린다.
+   --percent 변수는 각 템플릿에서 style="--percent: 65;" 형태로 넣어준다. */
+.donut-chart {
+    --percent: 0;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(
+        #4f8bff calc(var(--percent) * 1%),
+        #e3e6ec calc(var(--percent) * 1%)
+    );
+    margin: 0 auto;
+}
+
+.donut-chart-inner {
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.donut-chart-inner .percent {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.donut-chart-inner .label {
+    font-size: 0.75rem;
+    color: #888;
+}
+
+/* ---- 업무 카드 ---- */
+.task-row {
+    border-left: 4px solid #ddd;
+}
+
+.task-row.priority-high {
+    border-left-color: #e5484d;
+}
+
+.task-row.priority-mid {
+    border-left-color: #f5a623;
+}
+
+.task-row.priority-low {
+    border-left-color: #8a8f98;
+}
+
+.task-row.is-overdue {
+    background-color: #fff4f4;
+}
+
+.section-title {
+    font-weight: 700;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+}

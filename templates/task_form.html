@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h4 class="mb-3">새 업무 추가</h4>
+
+<form method="post" class="card card-body">
+    <div class="mb-3">
+        <label class="form-label">업무 제목</label>
+        <input type="text" name="title" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">상세 설명 (선택)</label>
+        <textarea name="description" class="form-control" rows="2"></textarea>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label class="form-label">담당자</label>
+            <select name="assignee_id" class="form-select">
+                <option value="">미배정</option>
+                {% for member in members %}
+                    <option value="{{ member.id }}">{{ member.name }} ({{ member.email }})</option>
+                {% endfor %}
+            </select>
+            <div class="form-text">
+                목록에 없다면 <a href="{{ url_for('members') }}">팀원 관리</a>에서 먼저 추가해주세요.
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label class="form-label">우선순위</label>
+            <select name="priority" class="form-select">
+                <option value="높음">높음</option>
+                <option value="중간" selected>중간</option>
+                <option value="낮음">낮음</option>
+            </select>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label class="form-label">마감일 (선택)</label>
+            <input type="date" name="due_date" class="form-control">
+        </div>
+    </div>
+
+    <div class="form-check mb-3">
+        <input type="checkbox" name="is_daily" class="form-check-input" id="is_daily">
+        <label class="form-check-label" for="is_daily">
+            매일 아침 체크리스트에 반복해서 보이는 업무입니다.
+        </label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">업무 추가</button>
+</form>
+{% endblock %}

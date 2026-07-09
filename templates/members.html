@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h4 class="mb-3">팀원 관리 (프로필)</h4>
+<p class="text-muted">함께 업무를 진행할 사람의 이름과 이메일을 등록하면, 업무를 배정하거나 이메일로 알림을 보낼 수 있습니다.</p>
+
+<form method="post" class="card card-body mb-4">
+    <div class="row g-2">
+        <div class="col-md-5">
+            <label class="form-label">이름</label>
+            <input type="text" name="name" class="form-control" required>
+        </div>
+        <div class="col-md-5">
+            <label class="form-label">이메일</label>
+            <input type="email" name="email" class="form-control" required>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">추가</button>
+        </div>
+    </div>
+</form>
+
+<table class="table table-bordered bg-white">
+    <thead>
+        <tr>
+            <th>이름</th>
+            <th>이메일</th>
+            <th>등록일</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for member in members %}
+        <tr>
+            <td>{{ member.name }}</td>
+            <td>{{ member.email }}</td>
+            <td>{{ member.created_at[:10] }}</td>
+            <td>
+                <form method="post" action="{{ url_for('delete_member', member_id=member.id) }}">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">삭제</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center text-muted">등록된 팀원이 없습니다.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
